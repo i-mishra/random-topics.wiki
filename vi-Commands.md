@@ -37,6 +37,8 @@ All the deleted texts gets stored in buffer
     d% - delete to the matching bracket, brace, or parenthesis (and stores in buffer)
     x - delete the character under the cursor (and stores in buffer)
 ```
+Last 9 deleted texts are by default stored in buffer. To paste any of those buffer you can use '"5p' where 5 could be replaced with any number from 1 to 9.
+
 # Undo/Repeat
 ```
     u - undo the last action
@@ -74,15 +76,16 @@ All the deleted texts gets stored in buffer
     c$string ESC - change from cursor to end of line with string
     ccstring ESC - change current line to string
 ```
-# Cut, Copy(Yank) & Paste
+# Copy(Yank) & Paste
 ```
     yy - yank current line into a temporary buffer, where they are saved for later use
-    10yy - copy/yank 10 lines (starting current line) in buffer. 10 can be replaced with with any number
-    ayy - copy/yank a line in buffer a (you can replace a with any alphabet)
-    x9yy - copy/yank 9 lines in buffer x
     p - paste the buffer (previously yanked lines) after cursor
     P - paste the buffer (previously yanked lines) before cursor
-    ap - paste the buffer named a after cursor
+    10yy - copy/yank 10 lines (starting current line) in buffer. 10 can be replaced with with any number
+    "ayy - copy/yank a line in buffer a (you can replace a with any alphabet a-z)
+    "x9yy - copy/yank 9 lines in buffer x
+    "ap - paste the buffer named "a" after cursor
+    "2p - paste the 2nd last deleted text after the cursor
 ```
 There is only one default buffer. To move two things, or to yank and put with other work in between, you can save to named buffers. For example `ayy will yank a line in buffer a. Then buffer a can be pasted using ap`
 # Search and Replace
@@ -103,15 +106,7 @@ There is only one default buffer. To move two things, or to yank and put with ot
         `:%s/apple/pear/g`
 - Example-3: The following example removes the last character from every line in the file. Use it if every line in the file ends with `^M` as the result of a file transfer. Execute it when the cursor is on the first line of the file.
         `:%s/.$//`
-# Move text from file old to file new
-```
-    vi  old
-    “a10yy - yank 10 lines to buffer a
-    :w - write work buffer
-    :e new - edit new file
-    “ap - put text from a after cursor
-    :30,60w new - Write lines 30 to 60 in file new
-```
+
 # Parameters
 ```
     :set number - Show line numbers
@@ -137,3 +132,12 @@ There is only one default buffer. To move two things, or to yank and put with ot
     :set list - Show invisible characters
     :set nolist - Don’t show invisible characters
 ```
+# Examples
+- Copy 10 lines of text (starting current/cursor line) from current file, open a file named newfile and paste the content there
+```
+    “a10yy - yank 10 lines to buffer a
+    :w - write work buffer
+    :e newfile - edit newfile
+    “ap - put text from a after cursor
+```
+- Write lines 30 to 60 from current file in a file a named newfile => `:30,60w newfile`
