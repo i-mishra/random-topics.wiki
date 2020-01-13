@@ -27,7 +27,7 @@
     A - append text to end of current line  
 ```
 # Delete text 
-All the deleted texts gets stored in buffer
+All the deleted texts gets stored in buffer, and thus in vi "delete" is equivalent to "cut"
 ```
     D - delete to end of current line (and stores in buffer)
     dw - delete current word starting from current cursor position (and stores in buffer)
@@ -37,7 +37,7 @@ All the deleted texts gets stored in buffer
     d% - delete to the matching bracket, brace, or parenthesis (and stores in buffer)
     x - delete the character under the cursor (and stores in buffer)
 ```
-Last 9 deleted texts are by default stored in buffer. To paste any of those buffer you can use '"5p' where 5 could be replaced with any number from 1 to 9.
+Last 9 deleted texts are by default stored in buffer. To paste any of those buffer you can use `"5p` where 5 could be replaced with any number from 1 to 9.
 
 # Undo/Repeat
 ```
