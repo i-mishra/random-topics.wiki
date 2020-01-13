@@ -57,6 +57,13 @@ All the deleted texts gets stored in buffer
     :x,y w name - write only the lines x to y to the file
     :wq - write and quit
 ```
+# Work across files
+```
+    :r filename - insert filename content in current file after current line
+    :r!cmd - execute the shell command cmd and inserts output at the point of the cursor
+    :e newfile - edit file named newfile
+    :30,60w newfile - Write lines 30 to 60 from current file in file named newfile
+```
 # Other edit shortcuts (e.g. text 'string')
 ```
     J - join next line to current line
@@ -67,29 +74,17 @@ All the deleted texts gets stored in buffer
     c$string ESC - change from cursor to end of line with string
     ccstring ESC - change current line to string
 ```
-# Cut & Paste
+# Cut, Copy(Yank) & Paste
 ```
-    yy - yank lines into a temporary buffer, where they are saved for later use
+    yy - yank current line into a temporary buffer, where they are saved for later use
+    10yy - copy/yank 10 lines (starting current line) in buffer. 10 can be replaced with with any number
+    ayy - copy/yank a line in buffer a (you can replace a with any alphabet)
+    x9yy - copy/yank 9 lines in buffer x
     p - paste the buffer (previously yanked lines) after cursor
     P - paste the buffer (previously yanked lines) before cursor
-    nyy - yank a line in buffer n (you can replace a with any alphanumeric)
-    np - paste the buffer named n after cursor
+    ap - paste the buffer named a after cursor
 ```
 There is only one default buffer. To move two things, or to yank and put with other work in between, you can save to named buffers. For example `ayy will yank a line in buffer a. Then buffer a can be pasted using ap`
-# Paste from a file
-```
-    :r filename - insert filename content in current file after current line
-    :r!cmd - execute the shell command cmd and inserts output at the point of the cursor
-```
-# Move text from file old to file new
-```
-    vi  old
-    “a10yy - yank 10 lines to buffer a
-    :w - write work buffer
-    :e new - edit new file
-    “ap - put text from a after cursor
-    :30,60w new - Write lines 30 to 60 in file new
-```
 # Search and Replace
 ```
     :[address]s/old_text/new_text/
@@ -102,14 +97,23 @@ There is only one default buffer. To move two things, or to yank and put with ot
         % - Entire file
         [addr1],[addr2] - Specifies a range
 ```
-        Example-1: The following example replaces only the first occur-rence of Banana with Kumquat in each of 11 lines (starting with the current line and continuing for the 10 that follow)
-        :.,.+10s/Banana/Kumquat
-        Example-2: The following example replaces every occurrence (caused by the g at the end of the command) of apple with pear
-        :%s/apple/pear/g
-        Example-3: The following example removes the last character from every line in the file. Use it if every line in the file ends with ^M as the result of a file transfer. Execute it when the cursor is on the first line of the file.
-        :%s/.$//
-
-Parameters
+- Example-1: The following example replaces only the first occurrence of Banana with Kumquat in each of 11 lines (starting with the current line and continuing for the 10 that follow)
+        `:.,.+10s/Banana/Kumquat`
+- Example-2: The following example replaces every occurrence (caused by the g at the end of the command) of apple with pear
+        `:%s/apple/pear/g`
+- Example-3: The following example removes the last character from every line in the file. Use it if every line in the file ends with `^M` as the result of a file transfer. Execute it when the cursor is on the first line of the file.
+        `:%s/.$//`
+# Move text from file old to file new
+```
+    vi  old
+    “a10yy - yank 10 lines to buffer a
+    :w - write work buffer
+    :e new - edit new file
+    “ap - put text from a after cursor
+    :30,60w new - Write lines 30 to 60 in file new
+```
+# Parameters
+```
     :set number - Show line numbers
     :set nonumber - Don’t show line numbers
     :set showmode - Display mode on last line of screen
@@ -119,8 +123,9 @@ Parameters
     :set showmatch - Show matching sets of parentheses as they are typed
     :set noshowmatch - Turn off showmatch
     :set all - Show values of all possible parameters
-
-============= Advance ==========
+```
+# Advance
+```
     0 - move the cursor to the beginning of the current line
     fc - find & move to c in current line
     ; - repeat find & move (move to next c)
@@ -131,3 +136,4 @@ Parameters
     r* - replacs the character under the cursor with *
     :set list - Show invisible characters
     :set nolist - Don’t show invisible characters
+```
