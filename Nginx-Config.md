@@ -116,7 +116,7 @@ We use the alias directive when we want requests made to multiple urls/location-
 ```
 The location should be defined as internal to prevent the client from going directly to the URI.
 - **does internal http calls also route through Nginx?** => Yes, any http(s) redirect/rewrite is considered external and goes through again.
-- **does internal reroutes also has to go through nginx? what if things gets redirected to different port?** => yes, it will go through nginx. Even if new resource is at different port or different domain, that redirection would go through Nginx. However, for every redirection, a new http connection is established, so once browser/client gets the new URL (through current Nginx) it would initiate a new connection that may not go through current Nginx.
+- **does internal reroutes also has to go through nginx? what if things gets redirected to different port?** => yes, it will go through nginx. Even if new resource is at different port or different domain, that redirection would go through Nginx. However, for every redirection, a new http connection is established, so once browser/client gets the new URL (through current Nginx) it would initiate a new connection that may not go through current Nginx. In other words, response for original request (targeted at Nginx port) would always be communicated back by Nginx, however if that response contains a redirection link (not pointing at Nginx listening port), the connection for new request would not go through Nginx.
 
 with auth_request and separate server block for login page what if logged-in user requests the login page?
 
