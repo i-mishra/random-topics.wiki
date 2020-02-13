@@ -48,6 +48,14 @@
 - **does public wi-fi poses any security threat?** => yes, it does. Any non-ssl connection packets can easily be read by MITM (Man In The Middle). If somehow you use their device as well (within their network), they can read all the SSL packets as well by using SSL termination. Apart from this your device is always susceptible to malware & file-theft (if not protected properly)
 - **PKI (Public Key Infrastructure)?** => A public key infrastructure (PKI) is a set of system and procedures needed to manage public-key encryption. The purpose of a PKI is to facilitate the secure electronic transfer of information for a range of network activities.
 - **AES vs RSA ?** => Both are encryption/decryption algorithm. AES uses symmetric keys, where as RSA works with asymmetric keys (PS: the last letter of both could help you remember this difference). AES is really fast, but suffers from the security risks of key exchange which can be solved using RSA. Thus https connection uses asymmetric keys (and algorithm like RSA) to exchange/share a symmetric key, and after that it uses that symmetric key (and algorithm like AES) for all the purpose.
-
+- **What is Let's Encrypt?** => Normally a CA charges you money for providing any certificate, as in the process it needs to validate your claims (domain, business, address etc). On contrary, Let's encrypt provides SSL certificate completely free of cost. The root certificate it uses for signing is now trusted by almost all the browsers. Let's encrypt does so because of two reasons: 
+  1. it has completed automated the validation process (just domain validation)
+  2. it pays the bills/salaries by generating fund through charities/donations\
+However, there are few points to be noted:
+  - Let's Encrypt only does domain validation and thus can only provide DV certificates (not BV or EV)
+  - Let's Encrypt certificates are valid only for 90 days (as opposed to 1 year), and needs to be renewed again
+  - There are standard client software that can sit on server and automatically renew the certificate on timely basis
 # References
 - https://www.thesslstore.com/blog/what-is-256-bit-encryption/
+
+***
