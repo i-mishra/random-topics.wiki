@@ -5,7 +5,7 @@ Threads can be created by two mechanisms:
 1. Extending the Thread class
 2. Implementing the Runnable Interface
 
-**Note:** Both (Thread class & Runnable interface) provide run() method, which must be overridden by their subclasses. However, its only the Thread class that provides start() method that needs to be invoked (no overriding) to start the thread. Thus in both the mechanism a Thread object must be created to start the thread.
+**Note:** Both (Thread class & Runnable interface) provide run() method, which must be overridden by their sub classes. However, its only the Thread class that provides start() method that needs to be invoked (no overriding) to start the thread. Thus in both the mechanism a Thread object must be created to start the thread.
 
 # Create a Thread by Extending the Thread class
 - As a first step, you need to override run() method defined in Thread class.
@@ -99,15 +99,48 @@ static void printTable(int n) {
    }  
 }  
 ```
+**Note:** Only synchronized block/method leads to object/class lock, and anything happening outside such method/blocks would certainly be related to a thread but not any lock.
+
 # join() & sleep() from Thread class
 - **join()** => The join() method waits for a thread to die. In other words, it causes the currently running threads to stop executing until the thread it joins with completes its task.
 - **join(long milliseconds)** => It will put the current thread on wait until the thread on which it is called is dead or wait for specified time (milliseconds).
-- **sleep(long milliseconds)** => The sleep() method of Thread class is used to sleep a thread for the specified amount of time. If you sleep a thread for the specified time, the thread scheduler picks up another thread and so on. 
-
+- **sleep(long milliseconds)** => The Thread.sleep() method is used to make a thread sleep for the specified amount of time. If a thread sleeps, the thread scheduler picks up another thread and so on. sleep() simply stalls the execution at that point without releasing the lock (if any). So, if sleep() is called within a synchronized block/method, it will not allow any other thread to execute that block/method
+  
 # wait(), notify(), notifyAll() from Object class
-- **wait()** => The java.lang.Object.wait() causes current thread to wait until another thread invokes the notify() method or the notifyAll() method for this object. In other words, this method behaves exactly as if it simply performs the call wait(0). Other variances (wait (long milliseconds))puts the current thread in wait for specific amount of time before they wake up. The current thread must own this object's monitor. The thread releases ownership of this monitor and waits until another thread notifies threads waiting on this object's monitor to wake up either through a call to the notify method or the notifyAll method. The thread then waits until it can re-obtain ownership of the monitor and resumes execution. This method should only be called by a thread that is the owner of this object's monitor. Thus it must be inside a synchronized method/block. 
+- **wait()** => The java.lang.Object.wait() causes current thread to wait until another thread invokes the notify() method or the notifyAll() method on the same object. Other variances (wait (long milliseconds))puts the current thread in wait for specific amount of time before they wake up. wait() is equivalent to wait(0) i.e no time expiry for waiting.
+  - The current thread must own the object's monitor/lock, and thus wait() must be called within a synchronized method/block. 
+  - By executing wait(), the thread releases ownership of this monitor and waits until another thread notifies this threads to wake up. After waking up, the thread then waits until it can re-obtain ownership of the monitor and resumes execution. 
 - **notify()** => notify method wakes up only one thread waiting on the object and that thread starts execution. So if there are multiple threads waiting for an object, this method will wake up only one of them. The choice of the thread to wake depends on the OS implementation of thread management.
 - **notifyAll()** => notifyAll method wakes up all the threads waiting on the object, although which one will process first depends on the OS implementation.
+
+# Q&A
+- **What is context switching?** => In Context switching the state of the process (or thread) is stored so that it can be restored and execution can be resumed from the same point later. Context switching enables the multiple processes to share the same CPU (and multiple threads to share the same process).
+
+- **Difference between wait() & sleep()?** => Though both wait and sleep put current thread on waiting state, they are completely different in terms of behavior and use cases: 
+  - Thread.sleep(long milliseconds) is meant for introducing pause, releasing CPU and giving another thread an opportunity to execute while wait is used for inter thread communication in Java.
+  - wait() releases the lock, where as sleep() does not release the lock (if any)
+  - wait() is defined in Object class and thus can be called on any object, where as sleep() is a static method in Thread class(), so must be called on Thread class.
+  - wait() (along with notify and notifyAll) is about inter thread communication, where as sleep() is simply about introducing pause to current thread.
+
+- **Why must wait() always be in synchronized block/method?** => A wait() only makes sense when there is also a notify(), so it's always about communication between threads, and that needs synchronization to work correctly. Semantically, you never just wait(). You need some condition to be satsified, and if it is not, you wait until it is. So what you really do is
+```
+if(!condition){
+    wait();
+}
+```
+But the condition is being set by a separate thread, so in order to have this work correctly you need synchronization.
+
+- **why wait is always inside a loop?** => Just because your thread quit waiting doesn't mean the condition you are looking for is true:
+  - You can get spurious wake-ups (meaning that a thread can wake up from waiting without ever having received a notification), or
+  - The condition can get set, but a third thread makes the condition false again by the time the waiting thread wakes up (and reacquires the monitor).
+```
+To deal with these cases what you really need is always some variation of this:
+synchronized(lock){
+    while(!condition){
+        lock.wait();
+    }
+}
+```
 
 # Examples
 #### example of synchronized method  
@@ -415,17 +448,8 @@ Since notifyAll() method wake up both the Waiter threads and program completes a
 
 # Reference
 https://www.javatpoint.com/synchronization-in-java
-
-# Q&A
-- **What is context switching?** => In Context switching the state of the process (or thread) is stored so that it can be restored and execution can be resumed from the same point later. Context switching enables the multiple processes to share the same CPU (and multiple threads to share the same process).
+https://stackoverflow.com/questions/2779484/why-must-wait-always-be-in-synchronized-block
 
 # To cover
-- wait()
-- notify()
-- notifyAll()
-- join()
-- sleep()
-- join vs wait
-- wait vs sleep
-- why wait() must only be inside a synchronized block?
+- yield()
 
