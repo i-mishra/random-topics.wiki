@@ -118,7 +118,8 @@ static void printTable(int n) {
 
 ### volatile
 Using volatile is yet another way (like synchronized) of making class thread safe. If two threads run on different processors/CPU (which happens in multi-core systems), each thread may have its own local copy of shared variable. If one thread modifies its value, the change might not reflect in the original one in the main memory instantly. This depends on the write policy of cache. Now the other thread is not aware of the modified value which leads to data inconsistency. volatile keyword guarantees visibility of changes to variables across threads. The Java volatile keyword is used to mark a Java variable as "being stored in main memory". More precisely that means, that every read of a volatile variable will be read from the computer's main memory, and not from the CPU cache, and that every write to a volatile variable will be written to main memory, and not just to the CPU cache. 
- ![memory management in multi-core system](http://tutorials.jenkov.com/images/java-concurrency/java-volatile-1.png)
+
+![memory management in multi-core system](http://tutorials.jenkov.com/images/java-concurrency/java-volatile-1.png)
 
 # Q&A
 - **What is context switching?** => In Context switching the state of the process (or thread) is stored so that it can be restored and execution can be resumed from the same point later. Context switching enables the multiple processes to share the same CPU (and multiple threads to share the same process).
