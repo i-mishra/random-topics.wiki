@@ -61,7 +61,7 @@ class MultithreadingDemo implements Runnable{
 }
 ```
 
-# Synchronization
+# Synchronization & Locks(Monitors)
 Multi-threaded programs often come to a situation where multiple threads try to access the same resources and finally produce erroneous and unforeseen results. Synchronization in java is the capability to control the access of multiple threads to any shared resource. Synchronization is built around an internal entity known as the lock or monitor. Every object (and class) has a lock associated with it. By convention, a thread that needs consistent access to an object's fields has to acquire the object's (or class's) lock before accessing them, and then release the lock when it's done with them. 
 
 Synchronization keyword can be used in two ways:
@@ -85,33 +85,36 @@ public void doX() {
 - Synchronization method or block can be part of any class, and need not be necessarily part of the class that implements/extends the Runnable/Thread.
 
 ### Class level vs object level lock
-- If you make any static method as synchronized, the lock will be on the class not on object.
+- If you make any static method as synchronized, the lock will be on the class (not on object).
 ```
 public static synchronized void doX(){
 	//access shared variables & resources
 }
 ```
-- Similar to static method synchronization, lock on class can also be obtained by passing <class-name>.class instead of object-reference.
+- Lock on class can also be obtained by passing <class-name>.class instead of object-reference to synchronized block.
 ```
 static void printTable(int n) {  
-   synchronized (Table.class) {   // Synchronized block on a class 
-   // ...  
+   synchronized (Table.class) {   //class reference for class level lock 
+   //access shared variables & resources  
    }  
 }  
 ```
-**Note:** Only synchronized block/method leads to object/class lock, and anything happening outside such method/blocks would certainly be related to a thread but not any lock.
-
-# join() & sleep() from Thread class
+### join() & sleep() from Thread class
 - **join()** => The join() method waits for a thread to die. In other words, it causes the currently running threads to stop executing until the thread it joins with completes its task.
 - **join(long milliseconds)** => It will put the current thread on wait until the thread on which it is called is dead or wait for specified time (milliseconds).
 - **sleep(long milliseconds)** => The Thread.sleep() method is used to make a thread sleep for the specified amount of time. If a thread sleeps, the thread scheduler picks up another thread and so on. sleep() simply stalls the execution at that point without releasing the lock (if any). So, if sleep() is called within a synchronized block/method, it will not allow any other thread to execute that block/method
   
-# wait(), notify(), notifyAll() from Object class
+### wait(), notify(), notifyAll() from Object class
 - **wait()** => The java.lang.Object.wait() causes current thread to wait until another thread invokes the notify() method or the notifyAll() method on the same object. Other variances (wait (long milliseconds))puts the current thread in wait for specific amount of time before they wake up. wait() is equivalent to wait(0) i.e no time expiry for waiting.
   - The current thread must own the object's monitor/lock, and thus wait() must be called within a synchronized method/block. 
   - By executing wait(), the thread releases ownership of this monitor and waits until another thread notifies this threads to wake up. After waking up, the thread then waits until it can re-obtain ownership of the monitor and resumes execution. 
 - **notify()** => notify method wakes up only one thread waiting on the object and that thread starts execution. So if there are multiple threads waiting for an object, this method will wake up only one of them. The choice of the thread to wake depends on the OS implementation of thread management.
 - **notifyAll()** => notifyAll method wakes up all the threads waiting on the object, although which one will process first depends on the OS implementation.
+
+### Few points to note
+- Only synchronized block/method leads to object/class lock, and anything happening outside such method/blocks would certainly be related to a thread but not locks/monitor.
+- In case of wait(), notify(), notifyAll() locks are released/acquired when they are invoked (it would be more accurate to say that process of releasing/acquiring is kicked off) on the resource object it is being called upon. join() also internally calls wait() and behaves the same way, but you need to understand that join() is called on thread object, and thus the lock of that thread comes into play.
+- Unlike above method calls, sleep() never releases any locks (if it has any - in case being called from synchronized block/method)
 
 # Q&A
 - **What is context switching?** => In Context switching the state of the process (or thread) is stored so that it can be restored and execution can be resumed from the same point later. Context switching enables the multiple processes to share the same CPU (and multiple threads to share the same process).
