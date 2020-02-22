@@ -116,6 +116,10 @@ static void printTable(int n) {
 - In case of wait(), notify(), notifyAll() locks are released/acquired when they are invoked (it would be more accurate to say that process of releasing/acquiring is kicked off) on the resource object it is being called upon. join() also internally calls wait() and behaves the same way, but you need to understand that join() is called on thread object, and thus the lock of that thread comes into play.
 - Unlike above method calls, sleep() never releases any locks (if it has any - in case being called from synchronized block/method)
 
+### volatile
+Using volatile is yet another way (like synchronized) of making class thread safe. If two threads run on different processors/CPU (which happens in multi-core systems), each thread may have its own local copy of shared variable. If one thread modifies its value, the change might not reflect in the original one in the main memory instantly. This depends on the write policy of cache. Now the other thread is not aware of the modified value which leads to data inconsistency. volatile keyword guarantees visibility of changes to variables across threads. The Java volatile keyword is used to mark a Java variable as "being stored in main memory". More precisely that means, that every read of a volatile variable will be read from the computer's main memory, and not from the CPU cache, and that every write to a volatile variable will be written to main memory, and not just to the CPU cache. 
+ ![memory management in multi-core system](http://tutorials.jenkov.com/images/java-concurrency/java-volatile-1.png)
+
 # Q&A
 - **What is context switching?** => In Context switching the state of the process (or thread) is stored so that it can be restored and execution can be resumed from the same point later. Context switching enables the multiple processes to share the same CPU (and multiple threads to share the same process).
 
@@ -144,6 +148,11 @@ synchronized(lock){
     }
 }
 ```
+- **Why to use volatile keyword and not synchronization blocks?** => let’s take a look at two important features of locks and synchronization.
+  - Mutual Exclusion: It means that only one thread or process can execute a block of code (critical section) at a time.
+  - Visibility: It means that changes made by one thread to shared data are visible to other threads.
+
+ Java’s synchronized keyword guarantees both mutual exclusion and visibility. If we make the code blocks (that modifies the value of shared variable) synchronized, only one thread can enter the block and changes made by it will be reflected in the main memory. All other thread trying to enter the block at the same time will be blocked and put to sleep. In some cases we may only desire the visibility and not atomicity. Use of synchronized in such situation is an overkill and may cause scalability problems. Here volatile comes to the rescue. Volatile variables have the visibility features of synchronized but not the atomicity features. However, use of volatile is limited to very restricted set of cases as most of the times atomicity is desired.
 
 # Examples
 #### example of synchronized method  
@@ -449,10 +458,7 @@ waiter processed: notifier Notifier work done
 ```
 Since notifyAll() method wake up both the Waiter threads and program completes and terminates after execution. That’s all for wait, notify and notifyAll in java.
 
-# Reference
-https://www.javatpoint.com/synchronization-in-java
-https://stackoverflow.com/questions/2779484/why-must-wait-always-be-in-synchronized-block
-
-# To cover
-- yield()
-
+# References
+* https://www.javatpoint.com/synchronization-in-java
+* https://stackoverflow.com/questions/2779484/why-must-wait-always-be-in-synchronized-block
+* http://tutorials.jenkov.com/java-concurrency/volatile.html
