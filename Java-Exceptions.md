@@ -1,0 +1,40 @@
+# Exceptions
+An exception is an unwanted or unexpected event, which occurs during the execution of a program, that disrupts the normal flow of the program's instructions. If an exception is not handled in the application, then it will propagate to JVM and JVM will usually terminate the program itself. In reality, most applications should recover from pretty much any exception (checked/unchecked). The action/transaction that failed should be aborted but the application has to stay alive and be ready to serve the next action/transaction.
+
+"Error" is for things that should never be caught (VM has a peanut allergy and someone dropped a jar of peanuts on it)
+"RuntimeException" is for things that the programmer did wrong (programmer walked off the end of an array)
+"Exception" (except RuntimeException) is for things that are out of the programmer's control (disk fills up while writing to the file system, file handle limit for the process has been reached and you cannot open any more files)
+
+# Checked Vs Unchecked Exceptions:
+### Checked Exception
+- are checked by compiler at compile time
+- used to indicate exceptional conditions that are out of the control of the program but can be anticipated during development
+- a method must either handle the exception or it must specify the exception using throws keyword
+- Many programmers hate checked exceptions because they're forced to deal with APIs that overuse them or incorrectly specify checked exceptions (instead of unchecked exceptions) as part of their contracts
+
+### Unchecked Exception
+- the occurrences are not checked by the compiler
+- you are not forced by compiler to use try-catch blocks or "throws" keyword in method signature)
+- used to indicate programming errors (for example, a null pointer)
+- exceptions under Error and RuntimeException classes are unchecked exceptions, everything else under throwable is checked
+- e.g. NullPointerException, ArithmeticException, IndexOutOfBoundsException etc. 
+	
+### Controversy
+There is a section of programmers which loves the checked exception, as it provides them a flexible ways to handle the bad scenarios at different levels. However, there is another section that hate checked exceptions for following reasons:
+- It clutter the client implementation by forcing them to use try-catch or throws
+- It tempts them to catch and bury/swallow the exception (happens to lazy programmers)
+- In a way, checked exceptions are not really exceptions but they are API alternative return values
+
+# Exception handling best practices:
+- Throw the exception only if it is not possible to handle them inside method. Method should first try to handle it as soon as it encounters. 
+- While defining and exception (by extending any of the exception classes) if a client can reasonably be expected to recover from an exception, make it a checked exception. If a client cannot do anything to recover from the exception, make it an unchecked exception. 
+- Since compiler does not require methods to catch or to specify runtime exceptions or errors, programmers may get tempted to write code that throws only runtime exceptions or to make all their exception subclasses inherit from RuntimeException. This is a harmful practice.
+- Though unchecked exceptions are not checked by compiler, programmer should very carefully handle/catch such exceptions.
+- Handling or re-throwing the exceptions using try-catch/throw/throws keyword is mandatory only for checked exceptions. Unchecked exceptions from an API are not mandatory to be handled/re-thrown by its client implementer. 
+ 
+# Q&A:
+- **Errors vs Exceptions?** =>
+  - Error: An Error indicates serious problem that a reasonable application should not try to catch/handle. E.g. OutOfMemory Error
+  - Exception: Exception indicates conditions that a reasonable application might try to catch/handle. E.g. NullPointerException
+- **Why not specify all the runtime exceptions too in method signature?** => Runtime exceptions can occur anywhere in a program and in a typical program can be very numerous. Having to add runtime exceptions in every method declaration would reduce a program's clarity. Thus, the compiler does not require that you catch or specify runtime exceptions (although you can). 
+- **Should we make our exceptions checked or unchecked?** => If a client can reasonably be expected to recover from an exception, make it a checked exception. If a client cannot do anything to recover from the exception, make it an unchecked exception.
