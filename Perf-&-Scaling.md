@@ -1,0 +1,11 @@
+Things to consider while designing a system:
+- Keep database server separate from web-server
+- Use load-balancer to distribute traffic between various web-servers
+- Use database replication. All write goes to primary, and reads to secondary DBs.
+- Cache data as much as you can. Mostly applicable to scenarios where reads are much higher in number as compared to the write operations.
+- Host static content in CDN
+- Use multiple data-centres to avoid data loss
+- Make the web-server stateless by moving all the data (including sessions) to shared server
+- Use message queue when possible to decouple the publisher and consumer processing
+- Monitor (Logging, metrics etc) & automate (build, deployment, test etc)
+- Explore data tiers scaling by sharding (though it would make join operations impossible/inefficient)
