@@ -34,3 +34,7 @@ We may have multiple buckets or single bucket per user/IP based on the requireme
 <u>Rejected requests: </u>
 
 <u>Distributed environment: </u>
+
+![figure-4-13-G2VF2RCQ](https://user-images.githubusercontent.com/59416083/209449973-1547418e-8894-4516-bd72-5d6c36b48720.jpg)
+
+![figure-4-16-JQMOMJUG](https://user-images.githubusercontent.com/59416083/209449999-445914fa-0b54-446d-9647-ded047821a71.jpg)
