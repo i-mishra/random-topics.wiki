@@ -30,5 +30,6 @@ It is worth noting that in consistent hashing, the data allocation/fetching to/f
 
 This approach works well but may have below problem:
 - placement of different servers on ring may not be evenly placed
-- if some of the keys are highly used (celebrity problem), we have no way to handle it
-To solve above two scenarios: virtual nodes
+- if some of the keys are highly used (celebrity problem), we would have hot-spots and thus uneven load on some servers. 
+
+To solve above issues, we can make slight adjustment in above logic, and instead of placing real servers on the ring, we use virtual nodes. We can large number of virtual nodes evenly placed on the ring, and we can have a separate mapping between these virtual nodes and real servers. If we hit the celebrity problem, we re-distribute some of the virtual node to adjust the distribution.
