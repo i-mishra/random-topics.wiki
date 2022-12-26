@@ -25,5 +25,10 @@ Consistent hashing is a technique which helps distribute a huge dataset to multi
 3. Hash the sharding key for any data row, and find its spot on circular number ring. Move in clockwise direction until you find the first database server. Store this data on that server.
 
 It is worth noting that in consistent hashing, the data allocation/fetching to/from server is independent of number of servers, and thus change in number of servers does not impact all the keys. Below diagram illustrate the redistribution when a new server s4 is added:
+
 ![consistent hashing](https://user-images.githubusercontent.com/59416083/209561694-1769b6a9-ba1a-48e3-8692-0c6d7db0e7fc.svg)
 
+This approach works well but may have below problem:
+- placement of different servers on ring may not be evenly placed
+- if some of the keys are highly used (celebrity problem), we have no way to handle it
+To solve above two scenarios: virtual nodes
