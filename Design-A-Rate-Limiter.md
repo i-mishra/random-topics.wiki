@@ -38,8 +38,8 @@ We may have multiple buckets or single bucket per user/IP based on the requireme
 
 The rate limiter should return the limiting criteria through HTTP headers to clients. E.g. X-Ratelimit-Remaining, X-Ratelimit-Limit, X-Ratelimit-Retry-After etc.
 
-<u>Distributed environment: </u>
-
 ![figure-4-13-G2VF2RCQ](https://user-images.githubusercontent.com/59416083/209449973-1547418e-8894-4516-bd72-5d6c36b48720.jpg)
+
+<u>Distributed environment: </u> In distributed environment we would have synchronisation issue for the counter. To handle this issue either we can use sticky sessions (which is not scalable) or use a centralised redis instance.
 
 ![figure-4-16-JQMOMJUG](https://user-images.githubusercontent.com/59416083/209449999-445914fa-0b54-446d-9647-ded047821a71.jpg)
