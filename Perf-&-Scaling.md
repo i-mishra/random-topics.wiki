@@ -1,8 +1,14 @@
 Things to consider while designing a system:
+- Which database system to use - relational or non-relational? Go for non-relational when:
+	- Your data are unstructured, or you do not have any relational data.
+	- You need to store a massive amount of data.
+	- You only need to serialize and deserialize data (JSON, XML, YAML, etc.)
 - Keep database server separate from web-server
+- Vertical scaling vs horizontal scaling
 - Use load-balancer to distribute traffic between various web-servers
 - Use database replication. All write goes to primary, and reads to secondary DBs.
 - Cache data as much as you can. Mostly applicable to scenarios where reads are much higher in number as compared to the write operations.
+- Considerations for using cache => when to use cache, Expiration policy, Consistency, Eviction Policy
 - Host static content in CDN
 - Use multiple data-centres to avoid data loss
 - Make the web-server stateless by moving all the data (including sessions) to shared server
