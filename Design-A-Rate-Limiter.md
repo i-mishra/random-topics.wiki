@@ -7,7 +7,7 @@
 - Basic flow
 - Rate limiting algorithm
 - Storage for maintaining the counter
-- Rule engine
+- Rules management
 - Rejected requests
 - Distributed environment
 
@@ -29,9 +29,14 @@ We may have multiple buckets or single bucket per user/IP based on the requireme
 
 <u>Storage for maintaining the counter: </u> In-memory cache would be preferred as it is fast and supports time-based expiration strategy. Thus Redis is widely used for the purpose.
 
-<u>Rule Engine: </u>
+<u>Rules management: </u> Rules are generally written in configuration files (like YAML or properties) and saved on disk. We can have worker threads that would periodically read from the file and load it in cache (see the detailed diagram at the end).
 
-<u>Rejected requests: </u>
+<u>Rejected requests: </u> In case a request is rate limited, APIs return a HTTP response code 429 (too many requests) to the client. Depending on the use cases, we may:
+* enqueue the rate-limited requests to be processed later
+* return the error code to the client
+* drop the request/connection
+
+The rate limiter should return the limiting criteria through HTTP headers to clients. E.g. X-Ratelimit-Remaining, X-Ratelimit-Limit, X-Ratelimit-Retry-After etc.
 
 <u>Distributed environment: </u>
 
