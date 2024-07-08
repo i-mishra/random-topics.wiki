@@ -10,9 +10,9 @@ An exception is an unwanted or unexpected event, which occurs during the executi
 
 ### Checked Exception
 - are checked by compiler at compile time
-- used to indicate exceptional conditions that are out of the control of the program but can be anticipated during development
+- exceptional conditions that are out of the control of the program but can be anticipated during development
 - a method must either handle the exception or it must specify the exception using throws keyword
-- Many programmers hate checked exceptions because they're forced to deal with APIs that overuse them or incorrectly specify checked exceptions (instead of unchecked exceptions) as part of their contracts
+- many programmers hate checked exceptions because they're forced to deal with APIs that overuse them or incorrectly specify checked exceptions (instead of unchecked exceptions) as part of their contracts
 
 ### Unchecked Exception
 - the occurrences are not checked by the compiler
