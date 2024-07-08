@@ -26,7 +26,7 @@
 * git status => shows various changes in local repo
 * git checkout -b <my branch name> => checkout the branch and nullifies the local non-commit changes. This would create the branch if it does not exist.
 * git checkout <filename> => to reset a tracked file to its latest staged or commit state. The command removes the changes of the file in the working tree. This command cannot be applied to files which are not yet staged or committed.
-* git branch => shows the list of branches and also indicate the name of current branch
+* git branch => shows the list of branches and shows a * against the name of current branch
 * git remote add origin <https://github.com/cubeton/mynewrepository.git> => creates a new remote repository with local content, which can further be referred as "origin" (from within the same repository)
 * git push origin <branch-name> => pushes the staged changes to a branch (<branch-name>) of remote repo (origin) 
 * git show <commit_id>  => see the changefs introduced by a commit
@@ -42,6 +42,8 @@
 * git diff -- [file_reference] => shows the differences introduced in the working tree compared with the staging area for [file_reference]
 * git diff --cached => shows the differences between the staging area and the last commit
 * git diff COMMMIT_REF1 COMMMIT_REF2 => shows the differences introduced between two commits references
+* git reset [file] => unstage a file while retaining the changes in working directory
+* git stash => Save modified and staged changes
 
 user config in ~/.gitconfig
 * git config --global user.name "Firstname Lastname"
