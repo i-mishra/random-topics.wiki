@@ -16,10 +16,10 @@ An exception is an unwanted or unexpected event, which occurs during the executi
 
 ### Unchecked Exception
 - the occurrences are not checked by the compiler
-- you are not forced by compiler to use try-catch blocks or "throws" keyword in method signature)
-- used to indicate programming errors (for example, a null pointer)
-- exceptions under Error and RuntimeException classes are unchecked exceptions, everything else under throwable is checked
+- indicates programming errors
+- you are not forced by compiler to use try-catch blocks or "throws" keyword in method signature
 - e.g. NullPointerException, ArithmeticException, IndexOutOfBoundsException etc. 
+- except Error and RuntimeException, everything else under throwable is checked
 	
 ### Controversy
 There is a section of programmers which loves the checked exception, as it provides them a flexible ways to handle the bad scenarios at different levels. However, there is another section that hate checked exceptions for following reasons:
