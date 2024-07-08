@@ -27,7 +27,7 @@
 * git checkout -b <my branch name> => checkout the branch and nullifies the local non-commit changes. This would create the branch if it does not exist.
 * git checkout <filename> => to reset a tracked file to its latest staged or commit state. The command removes the changes of the file in the working tree. This command cannot be applied to files which are not yet staged or committed.
 * git branch => shows the list of branches and shows a * against the name of current branch
-* git remote add origin <https://github.com/cubeton/mynewrepository.git> => creates a new remote repository with local content, which can further be referred as "origin" (from within the same repository)
+* git remote add origin <repo-url> => creates a new remote repository with local content, which can further be referred as "origin" (from within the same repository)
 * git push origin <branch-name> => pushes the staged changes to a branch (<branch-name>) of remote repo (origin) 
 * git show <commit_id>  => see the changefs introduced by a commit
 * git revert <hash code number> => reverts the changes to some older state
@@ -35,9 +35,7 @@
 * git log => shows commit logs
 * git log -- [file_reference] => shows the list of commits for this file
 * git log testing..master (list all commits which are in the master branch but not in the testing branch)
-* git clone git://github.com/vogella/gitbook.git
-* git clone ssh://username@github.com/vogella/gitbook.git
-* git clone http://github.com/vogella/gitbook.git
+* git clone <repo-url> => e.g. of repo-url git://github.com/vogella/gitbook.git ; ssh://username@github.com/vogella/gitbook.git ; http://github.com/vogella/gitbook.git
 * git diff => shows the changes introduced in the working tree compared with the staging area
 * git diff -- [file_reference] => shows the differences introduced in the working tree compared with the staging area for [file_reference]
 * git diff --cached => shows the differences between the staging area and the last commit
