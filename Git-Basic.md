@@ -51,20 +51,20 @@ user config in ~/.gitconfig
 
 # Few examples
 => to pull the changes from parent branch to my branch
-`git checkout <parent-branch-name>`
-`git pull`
-`git checkout <child-branch-that-I-am-working-on>`
-`git merge <parent-branch-name>`
+`git checkout <parent-branch-name>`\
+`git pull`\
+`git checkout <child-branch-that-I-am-working-on>`\
+`git merge <parent-branch-name>`\
 `<!-- if conflict resolve them and execute commit as well -->`
-`git commit -m <message>`
+`git commit -m <message>`\
 
 => setting up (initialising) a new repo:
-`git init => execute this in the root folder`
-`git remote add origin <repo-path> => first you need to manually create a repo on server, and get its url <repo-path>`
-`git checkout -b <branch-name>`
-`git add .`
-`git commit -m "initial commit"`
-`git push origin <branch-name>`
+`git init => execute this in the root folder`\
+`git remote add origin <repo-path>` => first you need to manually create a repo on server, and get its url <repo-path>\
+`git checkout -b <branch-name>`\
+`git add .`\
+`git commit -m "initial commit"`\
+`git push origin <branch-name>`\
 
 => to clone a repository on local machine
 `git clone <repo-path>`
