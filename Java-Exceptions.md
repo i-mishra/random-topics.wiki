@@ -8,6 +8,11 @@ An exception is an unwanted or unexpected event, which occurs during the executi
 # Checked Vs Unchecked Exceptions:
 ![exception](https://github.com/i-mishra/random-topics/assets/59416083/5c631115-aa8b-47e3-ba35-8456d46ea189)
 
+Checked exceptions (or compile-time exceptions) are a set of exceptions that the compiler is programmed to detect/check. Usually these exceptions are not because of coding mistakes but due to conditions outside the control of the program (IOExcption, FileNotFoundException, ClassNotFoundException etc). Compiler forces the developer to acknowledge and handle these exceptional conditions either using try-catch block or throws keyword.
+
+There are exceptions that arises due to bad coding and can occur too often. Compiler is not programmed to check for those exceptions, but the programmers are supposed not to hit these scenarios. If these exceptional conditions are hit, program is not suppose to recover (as programmer has coded it wrong). Such exceptions are called unchecked exceptions (or runtime exceptions).
+Note: "Errors" are not "Exception". All Errors are unchecked. E.g OutOfMemmryError
+
 ### Checked Exception
 - are checked by compiler at compile time
 - exceptional conditions that are out of the control of the program but can be anticipated during development
