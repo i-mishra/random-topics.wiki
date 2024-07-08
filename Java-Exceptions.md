@@ -6,6 +6,8 @@ An exception is an unwanted or unexpected event, which occurs during the executi
 "Exception" (except RuntimeException) is for things that are out of the programmer's control (disk fills up while writing to the file system, file handle limit for the process has been reached and you cannot open any more files)
 
 # Checked Vs Unchecked Exceptions:
+![exception](https://github.com/i-mishra/random-topics/assets/59416083/5c631115-aa8b-47e3-ba35-8456d46ea189)
+
 ### Checked Exception
 - are checked by compiler at compile time
 - used to indicate exceptional conditions that are out of the control of the program but can be anticipated during development
