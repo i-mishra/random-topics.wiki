@@ -21,6 +21,8 @@
 * Git revert vs reset?
 
 # Basic commands
+![git](https://github.com/i-mishra/random-topics/assets/59416083/fe684f05-2e7a-4abc-8292-33c2a0f1ae11)
+
 * git add <filename> => adds the file/changes to the staging area
 * git commit -m "comment" => commits the changes to local repo
 * git status => shows various changes in local repo
