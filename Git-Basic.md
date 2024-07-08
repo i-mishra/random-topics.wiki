@@ -50,48 +50,48 @@ user config in ~/.gitconfig
 * git config --global branch.autosetuprebase always
 
 # Few examples
-=> to pull the changes from parent branch to my branch
+=> to pull the changes from parent branch to my branch\
 `git checkout <parent-branch-name>`\
 `git pull`\
 `git checkout <child-branch-that-I-am-working-on>`\
 `git merge <parent-branch-name>`\
 `<!-- if conflict resolve them and execute commit as well -->`
-`git commit -m <message>`\
+`git commit -m <message>`
 
-=> setting up (initialising) a new repo:
+=> setting up (initialising) a new repo:\
 `git init => execute this in the root folder`\
 `git remote add origin <repo-path>` => first you need to manually create a repo on server, and get its url <repo-path>\
 `git checkout -b <branch-name>`\
 `git add .`\
 `git commit -m "initial commit"`\
-`git push origin <branch-name>`\
+`git push origin <branch-name>`
 
-=> to clone a repository on local machine
+=> to clone a repository on local machine\
 `git clone <repo-path>`
 
-=> to fetch the newly created remote branches to local repository
+=> to fetch the newly created remote branches to local repository\
 `git fetch origin`
 
-=> to create a new branch from another branch
+=> to create a new branch from another branch\
 `git checkout -b <new-branch-name> <base-branch>`
 
-=> commit all files except one (abc/scf)
-`git add .`
-`git reset -- abc/scf`
+=> commit all files except one (abc/scf)\
+`git add .`\
+`git reset -- abc/scf`\
 `git commit -m <message>`
 
-=> messed up local branch with few bad commands, so need to get rid of all the local changes (from staging area as well as working tree)
-`git checkout <branch_name>`
+=> messed up local branch with few bad commands, so need to get rid of all the local changes (from staging area as well as working tree)\
+`git checkout <branch_name>`\
 `git reset --hard origin/<branch_name>`
 
-=> if you want to retain the local changes while pulling the latest
-`git stash`
-`git pull origin <branch-name>`
+=> if you want to retain the local changes while pulling the latest\
+`git stash`\
+`git pull origin <branch-name>`\
 `git stash pop`
 
-=> revert the last commit
-`git logs => list the commit log `
+=> revert the last commit\
+`git logs => list the commit log `\
 `git revert <commit hash>`
 
-=> restore a file to get rid of unstaged changes
+=> restore a file to get rid of unstaged changes\
 `git restore <filename>`
