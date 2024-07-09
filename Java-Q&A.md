@@ -187,7 +187,10 @@ Multiple parameters :
     (p1, p2) -> System.out.println("Multiple parameters: " + p1 + ", " + p2);
 ```
 
-Note that lambda expressions can only be used to implement functional interfaces.
+Note: 
+- that lambda expressions can only be used to implement functional interfaces.
+- `n -> System.out.println(n)` can also be replaced with 'System.out::println' due to the support to method reference in java
+- a good article on lambda expression : www.baeldung.com/java-8-lambda-expressions-tips
 
 <a name="11"/>
 
