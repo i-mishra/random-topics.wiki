@@ -22,7 +22,7 @@
 - HTTPS only ensures that data exchange between you and the server can not be stolen by MITM attackers. However, it does not guarantee how good/bad server is... it also does not prevent you from getting viruses. It also does not protect your device from being hacked.
 
 # Asymmetric Vs Symmetric
-- Asymmetric encryption (or public-key cryptography) uses a separate key for encryption and decryption. Anyone can use the encryption key (public key) to encrypt a message. However, decryption keys (private keys) are secret. This way only the intended receiver can decrypt the message. The most common asymmetric encryption algorithm is RSA
+- Asymmetric encryption (or public-key encryption) uses separate keys for encryption and decryption. Anyone can use the encryption key (public key) to encrypt a message. However, decryption keys (private keys) are secret. This way only the intended receiver can decrypt the message. The most common asymmetric encryption algorithm is RSA
 - Symmetric encryption (or pre-shared key encryption) uses a single key to both encrypt and decrypt data. Both the sender and the receiver need the same key to communicate.
 
 # Hashing
