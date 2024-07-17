@@ -2,7 +2,7 @@
 It is a simple measurement of how fast the time taken (or #steps) by a program grows, if the input increases. Few of the highly used notations are as below:
 | Big O notation | Description | E.g scenario |
 |----------|----------|----------|
-| O(1)    | where #iterations are constant and not dependent on data size  | --  |
+| O(1)    | where #iterations are constant and not dependent on data size  | a simple statement without any loop  |
 | O(logn)    | where with each iteration the size reduces by 2  | binary search  |
 | O(n)    | --  | a simple for loop  |
 | O(nlogn)    | --   | sorting   |
@@ -14,7 +14,9 @@ It is a simple measurement of how fast the time taken (or #steps) by a program g
 Note: For high value of n => `1 < log(n) < n < nlog(n) < n^2 < 2^n <3^n < !n` . Thus the complexity also increases in same order.
 
 ### Space Complexity:
-Space complexity of a program is a simple measurement of how fast the space taken by a program grows, if the input increases. This also is usually represented via Big O notations (worse case scenario).
+Space complexity of a program is a simple measurement of how fast the space taken by a program grows, if the input increases. This also is usually represented via Big O notations (worse case scenario). 
+
+Note: The Big-O notation provides an asymptotic comparison for the algorithms. For n < n0​​, algorithm A might run faster than algorithm B, even if the B-O complexity of B is better than A.
 
 Few examples:
 ```
