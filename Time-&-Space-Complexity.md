@@ -1,5 +1,5 @@
 ### Time Complexity: 
-It is a simple measurement of how fast the time taken by a program grows, if the input increases.
+It is a simple measurement of how fast the time taken by a program grows, if the input increases. Few of the highly used notations are as below:
 | Big O notation | Description | E.g scenario |
 |----------|----------|----------|
 | O(1)    | where #iterations are constant and not dependent on data size  | --  |
