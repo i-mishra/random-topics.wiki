@@ -18,7 +18,7 @@ Space complexity of a program is a simple measurement of how fast the space take
 
 Note: The Big-O notation provides an asymptotic comparison for the algorithms. For n < n0​​, algorithm A might run faster than algorithm B, even if the B-O complexity of B is better than A.
 
-Few examples:
+### Few examples:
 ```
 int a = 0, b = 0;
 for (i = 0; i < N; i++) {  
