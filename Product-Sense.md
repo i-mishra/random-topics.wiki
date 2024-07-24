@@ -2,8 +2,9 @@ Its important to understand that this discussion is not about coming up with the
 
 ## Approach to product Sense interview questions:
 * Ask clarification questions: E.g.
-    * Whats the intent to launch this feature?
-    * How soon we plan to launch?
+    * Clarity around goal: Whats the intent to launch this feature?
+    * Time/resource constrains: How soon we plan to launch?
+    * Scope: Any specific feature that you would like to focus on?
     * Do we have any user segment in mind or we have free reign to think/decide on that?
 * Ask for a min to think through on how you would structure the call
 * Tell them your high level approach: "Lets approach this using a classic product problem, where we would break it in 5 parts: 
@@ -92,3 +93,27 @@ We will pick the first three which are more aligned to goals. Rest we can look i
 * What we missed in this call that we should be doing in future => a) To explore on how to target the high intent traveller
 * Questions: 
       * Risks? => 
+
+===================
+## E.g.#3: Last 3 days kart additions has dropped drastically in flipkart. Analyse the problem.
+
+* Ask clarification questions: We know that its happening for last 3 days, but lets try finding more data
+    * Competition analysis: if any new launch/sale event by competition that may have led to this? => None
+    * Any seasonality impact, which happened last years/season as well? => None
+    * Any other known factor that may drive user not to spend money? end of big billion day, or other festival etc? => None
+Ok, since we excluded some of the external factors, lets look at internal factors. 
+    * First of all, do we analytics data on where in the flow user is dropping the cart? => Yes
+    * Does analytic data point to any specific category to have been impacted: Age/Sex/Location/Product-category etc => No
+    * Is the behaviour specific to any application be it android, or iOs or webapp? => specific to android
+Cool now we know that it specific to android so lets drill that down further?
+    * Any upgrade to the mobile app or web-server that was pushed in last 3-5 days? => yes
+    * Did we consult our engineering/support team to confirm if any technical glitch in android app? 
+
+Flipkart Mission: to transform commerce through technology
+Goal: To find the reason behind cart dropping
+
+
+Is it specific to any platform like android, ios or web app?
+Any corelation to the campaign data?
+Any problem with pmnt gateway?
+Any specific device?
